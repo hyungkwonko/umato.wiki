@@ -469,7 +469,9 @@ random_state: A NumPy random state instance for reproducibility.
 ```verbose```: A boolean flag indicating whether to print optimization progress.
 
 ```label```: An optional label for the optimization process.
-### Return
+-
+**Return**
+
 The ```local_optimize_nn``` function returns a 2D NumPy array called ```embedding```. This array represents the optimized embedding of the data points in the target space. The optimized embedding is calculated using a graph-based approach that takes into account the hub information and adjusts the positions of the data points to better reflect the underlying structure of the data. 
 
 ---
