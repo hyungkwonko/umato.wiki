@@ -281,6 +281,7 @@ The ```embed_others_nn``` function computes the initial embedding for non-hub po
 
 ```verbose:``` A boolean flag, set to True to display additional information and generate plots during the execution of the function, and False otherwise. The default value is False.
 
+
 ### Return
 
 ```init:``` A NumPy array containing the initial embeddings for all the points, including both the hubs and non-hub points.
@@ -468,7 +469,7 @@ random_state: A NumPy random state instance for reproducibility.
 ```verbose```: A boolean flag indicating whether to print optimization progress.
 
 ```label```: An optional label for the optimization process.
-#### Return
+### Return
 The ```local_optimize_nn``` function returns a 2D NumPy array called ```embedding```. This array represents the optimized embedding of the data points in the target space. The optimized embedding is calculated using a graph-based approach that takes into account the hub information and adjusts the positions of the data points to better reflect the underlying structure of the data. 
 
 ---
