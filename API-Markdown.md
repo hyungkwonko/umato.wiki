@@ -44,7 +44,7 @@ class UMATO(BaseEstimator):
 
 ---
 
-## Parameters
+## Class Parameters
 
 ```python
 metric
@@ -141,6 +141,8 @@ Whether to utilize an angular random projection forest for initializing the appr
 
 # Functions
 
+### fit
+
 ```python 
 def fit(self, X):
 ```
@@ -152,7 +154,8 @@ After validating the input data and setting default values for optional argument
 the k-nearest neighbor graph structure, runs global and local optimization, and embeds the remaining data points. Finally, it embeds outliers and returns the fitted model.
 
 
-### Parameters
++ **Parameters**
+
 ``` python
 X : array, shape (n_samples, n_features) or (n_samples, n_samples)
 ```
@@ -160,20 +163,23 @@ X : array, shape (n_samples, n_features) or (n_samples, n_samples)
  If the metric is 'precomputed' X must be a square distance matrix. Otherwise it contains a sample per row. If the method is 'exact', X may be a sparse matrix of type 'csr', 'csc' or 'coo'.
 
 ---
-
+### fit_transform
 
 ```python
 def fit_transform(self, X):
 ```
 
 Fit X into an embedded space and return that transformed output.
-### Parameters
+
++ **Parameters**
+
 ```python
 Xarray, shape (n_samples, n_features) or (n_samples, n_samples)
 ```
 If the metric is ‘precomputed’ X must be a square distance matrix. Otherwise it contains a sample per row.
 
-### Returns
++ **Returns**
+
  ```X_newarray, shape (n_samples, n_components)```
 Embedding of the training data in low-dimensional space.
 
@@ -182,25 +188,30 @@ Embedding of the training data in low-dimensional space.
 
 
 # Useful Functions
+
+### build_knn_graph
+
 ```python
 def build_knn_graph(data, sorted_index, hub_num,):
 ```
 The ```build_knn_graph``` function constructs a k-nearest neighbor (k-NN) graph using a divide-and-conquer approach by selecting hub points from the data. It takes the input data, sorted indices based on the frequency of occurrences in the k-NN graph, and the number of hubs to be used.
 
-### Parameters
++ **Parameters**
+
 ```data:``` A 2D array representing the input dataset, with each row being a data point and each column being a feature.
 
 ```sorted_index:``` A 1D array containing the indices of data points, sorted by the frequency of their occurrences in the k-NN graph. These indices are sorted in descending order.
 
 ```hub_num:``` An integer specifying the number of hubs to be used for constructing the k-NN graph. These hubs serve as the central points for building disjoint sets.
 
-### Return
++ **Returns**
 
 The ```build_knn_graph``` function returns a 2D NumPy array called disjoints. Each row of this array represents a disjoint set of data points, and the length of each row is equal to the number of data points divided by the hub_num parameter, rounded up to the nearest integer. The disjoint sets are built by selecting the nearest data points to each hub, based on the Euclidean distance between them.
 
 
 #
-<br />
+
+### pick_hubs
 
 ```python
 def pick_hubs(disjoints, random_state, popular=False,):
@@ -208,7 +219,7 @@ def pick_hubs(disjoints, random_state, popular=False,):
 
 The ```pick_hubs``` function is responsible for selecting "hub" points from each disjoint set of data points. These hubs serve as representative points for their respective disjoint sets and are used in the subsequent steps of the algorithm.
 
-### Parameters
++ **Parameters**
 
 ```disjoints:``` A 2D NumPy array where each row represents a disjoint set of data points.
 
@@ -216,11 +227,12 @@ The ```pick_hubs``` function is responsible for selecting "hub" points from each
 
 ```popular ```(optional, default is False): A boolean flag indicating whether to pick the most popular (first) element in each disjoint set as the hub or to pick a random element as the hub.
 
-### Return
++ **Returns**
+
 The function returns a list called ```hubs```, which contains the indices of the selected hubs. These hub points are used later in the algorithm for various tasks like building the graph, global optimization, and local optimization.
 #
 
-<br />
+### build_global_structure
 
 ```python
 def build_global_structure( data, hubs, n_components, a, b, random_state, 
@@ -228,7 +240,9 @@ alpha=0.0065, n_epochs=30, verbose=False, label=None, init_global="pca", ):
 ```
 
 The ```build_global_structure``` function is responsible for constructing the global structure of the data using the selected hub points. This global structure serves as an initial embedding for the subsequent steps of the algorithm.
-### Parameters
+
++ **Parameters**
+
 ```data:``` A 2D NumPy array containing the input data.
 
 ```hubs:``` A list of hub indices, as selected by the ```pick_hubs``` function.
@@ -249,12 +263,12 @@ The ```build_global_structure``` function is responsible for constructing the gl
 
 ```init_global:``` The method to initialize the global structure. It can be one of the following strings: 'pca', 'random', or 'spectral'. Alternatively, you can pass a pre-initialized 2D NumPy array.
 
-### Return
++ **Returns**
 
 The ```build_global_structure function``` returns the optimized global structure of the input data, which is an embedded representation of the hub points in the lower-dimensional space. This global structure serves as an initial embedding for the subsequent steps of the algorithm.
 #
 
-<br />
+### embed_others_nn
 
 ```python
 def embed_others_nn(
@@ -264,7 +278,8 @@ def embed_others_nn(
 
 The ```embed_others_nn``` function computes the initial embedding for non-hub points using the information from the hub nodes.
 
-### Parameters
++ **Parameters**
+
 ```data:``` The input data, a NumPy array of shape (n_samples, n_features).
 
 ```init_global:``` The initial global structure, a NumPy array containing the initial embeddings of the hub points.
@@ -282,7 +297,7 @@ The ```embed_others_nn``` function computes the initial embedding for non-hub po
 ```verbose:``` A boolean flag, set to True to display additional information and generate plots during the execution of the function, and False otherwise. The default value is False.
 
 
-### Return
++ **Returns**
 
 ```init:``` A NumPy array containing the initial embeddings for all the points, including both the hubs and non-hub points.
 
@@ -292,7 +307,7 @@ The ```embed_others_nn``` function computes the initial embedding for non-hub po
 
 #
 
-<br />
+### embed_outliers
 
 ```python
 def embed_outliers(
@@ -302,7 +317,8 @@ def embed_outliers(
 
 The ```embed_outliers``` function is responsible for embedding the outlier points in the dataset. 
 
-### Parameters
++ **Parameters**
+
 ```data:``` The input data, a NumPy array of shape ```(n_samples, n_features)```.
 
 ```init:``` The initial embedding, a NumPy array containing the current embeddings of all points in the dataset except the outliers.
@@ -317,13 +333,13 @@ The ```embed_outliers``` function is responsible for embedding the outlier point
 
 ```verbose:``` A boolean flag, set to True to display additional information and generate plots during the execution of the function, and False otherwise. The default value is False.
 
-### Return
++ **Returns**
 
 The function returns the updated embedding (a NumPy array) that includes the outlier points. This updated embedding represents the positions of all data points in the low-dimensional space, including the hub points, other points, and outliers.
 #
 
-<br />
-
+### hub_nn_num
+ 
 ```python
 def hub_nn_num(
     data, hubs, knn_indices, nn_consider=10,
@@ -332,7 +348,8 @@ def hub_nn_num(
 
 The ```hub_nn_num``` function is responsible for expanding the set of hub nodes by including their nearest neighbors. It takes a high-dimensional dataset, the current set of hub nodes, and the k-nearest neighbor indices for each data point as input parameters. 
 
-### Parameters
++ **Parameters**
+
 ```data:``` A NumPy array representing the high-dimensional dataset.
 
 ```hubs:``` A list or array of hub indices.
@@ -341,13 +358,12 @@ The ```hub_nn_num``` function is responsible for expanding the set of hub nodes 
 
 ```nn_consider``` (optional, default=10): The number of nearest neighbors to consider for each hub node.
 
-### Return
++ **Returns**
 
 The ```hub_nn_num``` function returns an updated NumPy array containing the expanded set of hub nodes, which includes the original hub nodes as well as their nearest neighbors (up to the specified number of neighbors to consider, nn_consider). This new set of hub nodes will be used for further processing in the embedding or visualization steps.
 #
 
-<br />
-
+### nn_initialize
 
 ```python
 def nn_initialize(
@@ -357,7 +373,7 @@ def nn_initialize(
 
 The ```nn_initialize``` function initializes the init array based on the nearest neighbors of hub nodes in a dataset and random values. It can be used in various applications, such as clustering or classification tasks, where the initialization of data points is crucial for the algorithm's performance.
 
-### Parameters
++ **Parameters**
 
 ```data```: A 2D NumPy array representing the dataset, where rows are data points and columns are features.
 
@@ -370,13 +386,15 @@ original_hubs: A 1D NumPy array containing the indices of the hub nodes in the d
 
 ```nn_consider```: An optional integer parameter specifying the number of nearest neighbors to consider while updating the values of init. The default value is 10.
 
-### Return
++ **Returns**
+
 The code returns the updated ```init``` array after performing the nearest neighbor-based initialization.
 
 The ```init``` array is a 1D NumPy array with the same length as the number of data points in the input dataset ```data```. The values in the ```init``` array are updated based on the nearest neighbors of the hub nodes and random values
 
 #
-<br />
+
+### select_from_knn
 
 ```python
 def select_from_knn(
@@ -386,7 +404,7 @@ def select_from_knn(
 
 ```select_from_knn``` is a function that filters the nearest neighbors based on the hub_info array.
 
-### Parameters
++ **Parameters**
 
 ```knn_indices```: A 2D NumPy array of shape (n, k) containing the indices of the k-nearest neighbors for each of the n data points.
 
@@ -398,7 +416,8 @@ def select_from_knn(
 
 ```n```: The number of data points in the dataset.
 
-### Return
++ **Returns**
+
 The ```select_from_knn``` function returns three NumPy arrays: ```out_indices```, ```out_dists```, and ```counts```.
 
 ```out_indices```: A 2D NumPy array of shape (n, n_neighbors) that contains the filtered indices of the nearest neighbors for each of the n data points. The neighbors are filtered based on the hub_info array to exclude outliers.
@@ -407,7 +426,8 @@ The ```select_from_knn``` function returns three NumPy arrays: ```out_indices```
 
 ```counts```: A 1D NumPy array of length n that stores the number of neighbors selected for each data point. This array can be useful to know how many valid nearest neighbors each data point has after filtering.
 #
-<br />
+
+### apppend_knn
 
 ```python
 def apppend_knn(
@@ -417,7 +437,8 @@ def apppend_knn(
 
 The ```apppend_knn``` function is designed to append additional nearest neighbors to the existing nearest neighbors information for each data point if the number of neighbors is less than the specified ```n_neighbors```.
 
-### Parameters
++ **Parameters**
+
 ```data```: A 2D NumPy array representing the dataset, where rows are data points and columns are features.
 
 ```knn_indices```: A 2D NumPy array containing the indices of the k-nearest neighbors for each data point.
@@ -432,18 +453,19 @@ The ```apppend_knn``` function is designed to append additional nearest neighbor
 
 ```counts_sum```: An integer representing the sum of counts array.
 
-### Return
++ **Returns**
+
 The function returns the updated ```knn_indices```, ```knn_dists```, and ```counts_sum```.
 #
-<br />
 
+### local_optimize_nn
 ```python
 def local_optimize_nn( data, graph, hub_info, n_components, learning_rate, a, b, gamma, negative_sample_rate, n_epochs, init, random_state, parallel=False, verbose=False, label=None, ):
 ```
 
 The local_optimize_nn function is designed to optimize the initial embedding of the data points using a graph-based approach, taking into account the hub information. 
 
-### Parameters
++ **Parameters**
 
 ```data```: A 2D NumPy array representing the dataset, where rows are data points and columns are features.
 
@@ -462,15 +484,16 @@ The local_optimize_nn function is designed to optimize the initial embedding of 
 ```n_epochs```: The number of epochs to run the optimization process.
 
 ```init```: The initial state of the embedding (either a 1D or 2D NumPy array).
-random_state: A NumPy random state instance for reproducibility.
+
+```random_state```: A NumPy random state instance for reproducibility.
 
 ```parallel```: A boolean flag indicating whether to run the optimization process in parallel.
 
 ```verbose```: A boolean flag indicating whether to print optimization progress.
 
 ```label```: An optional label for the optimization process.
--
-**Return**
+
++ **Returns**
 
 The ```local_optimize_nn``` function returns a 2D NumPy array called ```embedding```. This array represents the optimized embedding of the data points in the target space. The optimized embedding is calculated using a graph-based approach that takes into account the hub information and adjusts the positions of the data points to better reflect the underlying structure of the data. 
 
