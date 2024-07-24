@@ -1,4 +1,4 @@
-# UMATO API Markdown
+# UMATO API
 
 Uniform Manifold Approximation with Two-phase Optimization
 
